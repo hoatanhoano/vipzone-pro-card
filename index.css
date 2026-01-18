@@ -1,0 +1,85 @@
+
+:root {
+  --binance-gold: #f0b90b;
+  --deep-bg: #0b0e11; 
+  --sidebar-bg: #181a20;
+}
+
+body { 
+  font-family: 'Inter', sans-serif; 
+  background-color: var(--deep-bg);
+  color: #eaecef;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* Tech Background Pattern */
+.app-bg {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-color: var(--deep-bg);
+  background-image: 
+    radial-gradient(circle at 2px 2px, rgba(255,255,255,0.02) 1px, transparent 0);
+  background-size: 40px 40px;
+  z-index: -2;
+}
+
+/* Scanlines mờ ảo */
+body::after {
+  content: " ";
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%);
+  z-index: 1000;
+  background-size: 100% 4px;
+  pointer-events: none;
+  opacity: 0.05;
+}
+
+/* Glassmorphism Panels */
+header, aside, .sidebar-panel, .glass-panel, footer {
+  background: rgba(24, 26, 32, 0.95) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(240, 185, 11, 0.1) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Nút bấm Tech Style */
+.btn-tech {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+.btn-tech::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%; width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(240, 185, 11, 0.1), transparent);
+  transition: 0.5s;
+}
+.btn-tech:hover::before {
+  left: 100%;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2b3139; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--binance-gold); }
+
+@keyframes marquee {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+.marquee-content {
+  display: inline-block;
+  white-space: nowrap;
+  animation: marquee 40s linear infinite;
+}
+.marquee-content:hover {
+  animation-play-state: paused;
+}
+
+.glow-gold {
+  text-shadow: 0 0 10px rgba(240, 185, 11, 0.5);
+}

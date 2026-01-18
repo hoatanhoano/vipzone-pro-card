@@ -1,0 +1,7 @@
+{
+  "name": "VIPZONE PRO CARD",
+  "description": "A professional tool to mass-produce high-resolution invitation cards with customized text overlays and guest list importing.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
